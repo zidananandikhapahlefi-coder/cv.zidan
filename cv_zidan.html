@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV - M. Zidan Anandika Pahlefi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f1c2e;
+      --navy-mid: #1a2f4a;
+      --accent: #e8a045;
+      --accent-light: #f5c97a;
+      --light: #f8f5f0;
+      --text: #2c3e50;
+      --muted: #7a8a9a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--light);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      box-shadow: 0 20px 60px rgba(15,28,46,0.18);
+      border-radius: 4px;
+      overflow: hidden;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      background: var(--navy);
+      color: white;
+      padding: 44px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .profile-wrap {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      margin: 0 auto 16px;
+      background: var(--navy-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      color: var(--accent-light);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .profile-wrap h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      line-height: 1.4;
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    .meta-list {
+      list-style: none;
+      text-align: left;
+    }
+
+    .meta-list li {
+      font-size: 12px;
+      color: #94a3b8;
+      padding: 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meta-list li span.icon { font-size: 13px; }
+
+    .divider {
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+      margin: 26px 0;
+    }
+
+    .sidebar-section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    /* Skills */
+    .skill-item { margin-bottom: 14px; }
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .skill-header span { font-size: 12.5px; color: #cbd5e1; }
+    .skill-pct { font-size: 11px; color: var(--accent); font-weight: 500; }
+    .bar-bg {
+      background: rgba(255,255,255,0.1);
+      height: 5px;
+      border-radius: 10px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      animation: grow 1.2s ease both;
+      animation-delay: 0.4s;
+    }
+    @keyframes grow { from { width: 0 !important; } }
+
+    /* Contact in sidebar */
+    .contact-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    .contact-icon {
+      font-size: 15px;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+    .contact-item p {
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.6;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main {
+      padding: 44px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .main-header {
+      border-bottom: 2px solid var(--light);
+      padding-bottom: 24px;
+    }
+
+    .main-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .main-header p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.8;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-heading h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      color: var(--navy);
+      letter-spacing: 0.3px;
+    }
+
+    .section-heading::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--light);
+    }
+
+    .section-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Timeline items */
+    .timeline { display: flex; flex-direction: column; gap: 20px; }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .tl-year {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      padding-top: 3px;
+      text-align: right;
+      padding-right: 16px;
+      border-right: 2px solid #eef0f4;
+      position: relative;
+    }
+
+    .tl-year::after {
+      content: '';
+      position: absolute;
+      right: -5px;
+      top: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid white;
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .tl-body h4 {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .tl-body p {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 680px) {
+      .page { grid-template-columns: 1fr; }
+      .tl-item { grid-template-columns: 1fr; }
+      .tl-year { text-align: left; border-right: none; border-left: 2px solid #eef0f4; padding-left: 16px; }
+      .tl-year::after { left: -5px; right: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="profile-wrap">
+      <div class="avatar">Z</div>
+      <h1>M. Zidan Anandika<br>Pahlefi</h1>
+      <div class="badge">Fresh Graduate</div>
+      <ul class="meta-list">
+        <li><span class="icon">🎂</span> 27 Oktober 2006</li>
+        <li><span class="icon">⚧</span> Laki-laki</li>
+        <li><span class="icon">🇮🇩</span> Indonesia</li>
+        <li><span class="icon">💍</span> Belum Kawin</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sidebar-section-label">Kemampuan</div>
+
+    <div class="skill-item">
+      <div class="skill-header">
+        <span>Kerja Tim</span>
+        <span class="skill-pct">90%</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:90%"></div></div>
+    </div>
+
+    <div class="skill-item">
+      <div class="skill-header">
+        <span>Komunikasi</span>
+        <span class="skill-pct">85%</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:85%"></div></div>
+    </div>
+
+    <div class="skill-item">
+      <div class="skill-header">
+        <span>Kerja Individu</span>
+        <span class="skill-pct">88%</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:88%"></div></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sidebar-section-label">Kontak</div>
+
+    <div class="contact-item">
+      <span class="contact-icon">📍</span>
+      <p>Jl. Manyar 3 No.61 RT.21<br>Kel. Handil Jaya, Kec. Jelutung<br>Kota Jambi</p>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <div class="main-header">
+      <h2>Curriculum<br>Vitae</h2>
+      <p>
+        Saya adalah pribadi yang mampu bekerja secara tim maupun individu,
+        memiliki kemampuan komunikasi yang baik, serta memiliki semangat
+        belajar dan berkembang dalam dunia kerja profesional.
+      </p>
+    </div>
+
+    <!-- Pendidikan -->
+    <section>
+      <div class="section-heading">
+        <div class="section-dot"></div>
+        <h3>Riwayat Pendidikan</h3>
+      </div>
+
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-year">SD</div>
+          <div class="tl-body">
+            <h4>SDN 199 Kota Jambi</h4>
+            <p>Jl. Jalak 2, Kota Jambi</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">SMP</div>
+          <div class="tl-body">
+            <h4>SMPN 14 Jambi</h4>
+            <p>Jl. Kol. M. Kukuh No.25, Kota Jambi</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">SMK</div>
+          <div class="tl-body">
+            <h4>SMK Revany Indra Putra</h4>
+            <p>Jl. Soemantri Brojonegoro No.31, Kota Jambi</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Pengalaman -->
+    <section>
+      <div class="section-heading">
+        <div class="section-dot"></div>
+        <h3>Pengalaman Kerja</h3>
+      </div>
+
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-year">Jan – Apr 2023</div>
+          <div class="tl-body">
+            <h4>Magang – PT. RIDIKC INDUSTRIES The Hok</h4>
+            <p>Praktik kerja lapangan selama 4 bulan di bidang industri.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+</body>
+</html>
